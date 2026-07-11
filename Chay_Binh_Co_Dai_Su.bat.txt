@@ -1,0 +1,61 @@
+@echo off
+title Bình Cờ Đại Sư AI - Trình Khởi Chạy Tự Động
+chcp 65001 > nul
+cls
+
+echo ====================================================================
+echo         HỆ THỐNG BÌNH CỜ ĐẠI SƯ AI - TRÌNH KHỞI CHẠY CỤC BỘ
+echo ====================================================================
+echo.
+echo [Bước 1/4] Đang kiểm tra môi trường Node.js trên máy tính của bạn...
+node -v >nul 2>&1
+if %errorlevel% neq 0 (
+    echo [LỖI] Không tìm thấy phần mềm Node.js trên hệ thống!
+    echo.
+    echo Để chạy ứng dụng này, máy tính cần cài đặt Node.js LTS.
+    echo Vui lòng thực hiện các bước sau:
+    echo   1. Tải và cài đặt Node.js tại: https://nodejs.org/ (Chọn bản LTS)
+    echo   2. Khởi động lại máy tính của bạn.
+    echo   3. Click đúp chuột vào file .bat này để chạy lại.
+    echo.
+    pause
+    exit /b
+)
+
+echo [OK] Đã phát hiện Node.js.
+echo.
+echo [Bước 2/4] Đang kiểm tra và cài đặt các thư viện bổ trợ (npm install)...
+if not exist node_modules (
+    echo Thư viện chưa được cài đặt. Đang tải về các gói cần thiết...
+    call npm install
+) else (
+    echo [OK] Các thư viện đã được cài đặt sẵn sàng.
+)
+
+echo.
+echo [Bước 3/4] Đang kiểm tra tệp tin biên dịch ứng dụng...
+if not exist dist (
+    echo Đang thực hiện biên dịch ứng dụng (npm run build)...
+    call npm run build
+) else (
+    echo [OK] Bản dựng ứng dụng đã sẵn sàng.
+)
+
+echo.
+echo [Bước 4/4] Đang khởi động máy chủ cục bộ và tải Pikafish Engine...
+echo Trình duyệt web của bạn sẽ tự động mở sau vài giây nữa.
+echo.
+echo ====================================================================
+echo   ĐỊA CHỈ TRUY CẬP: http://localhost:3000
+echo   (Hãy giữ cửa sổ này chạy, nhấn Ctrl+C nếu muốn dừng ứng dụng)
+echo ====================================================================
+echo.
+
+:: Chờ 1.5 giây để máy chủ khởi động ổn định rồi mở trình duyệt mặc định
+timeout /t 2 /nobreak > nul
+start "" http://localhost:3000
+
+:: Khởi chạy máy chủ Express
+call npm start
+
+pause

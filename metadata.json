@@ -1,0 +1,6 @@
+{
+  "name": "Phân Tích Cờ Tướng AI",
+  "description": "Phần mềm phân tích và bình luận ván đấu cờ tướng sử dụng AI tiên tiến, phân tích nước đi chi tiết và đánh giá cục diện.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
